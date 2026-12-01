@@ -286,7 +286,7 @@ function parseUrl(url: string): {
 
     const [baseUrl] = url.split("?");
 
-    const cleanUrl = baseUrl.replace(/\{\{[^}]+\}\}/g, "placeholder");
+    const cleanUrl = baseUrl.replace(/\{\{[^{}]+\}\}/g, "placeholder");
     let host: string[] = [];
     let path: string[] = [];
     let protocol: 'http' | 'https' = 'https'; // Default to https

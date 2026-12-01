@@ -41,7 +41,7 @@ export function parseUrl(url: string): {
     const protocolMatch = url.match(/^[^:]+(?=:\/\/)/);
     const protocol = protocolMatch ? protocolMatch[0] : "https";
 
-    const withoutProtocol = url.replace(/.*:\/\//, "");
+    const withoutProtocol = url.replace(/^.*:\/\//, "");
     const [hostAndPath, queryString = ""] = withoutProtocol.split("?");
     const [host, ...pathParts] = hostAndPath.split("/");
     const path = "/" + pathParts.join("/");

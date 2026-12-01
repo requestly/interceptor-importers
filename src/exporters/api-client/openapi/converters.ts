@@ -22,7 +22,7 @@ export function convertPathVariables(
 
   // Convert {{variable}} to {variable} and collect parameters
   const openApiPath = path.replace(
-    /\{\{([^}]+)\}\}|:([a-zA-Z_][a-zA-Z0-9_]*)/g,
+    /\{\{([^{}]+)\}\}|:([a-zA-Z_][a-zA-Z0-9_]*)/g,
     (_, var1, var2) => {
       const varName = var1 || var2;
       // Only add parameter if we haven't seen it before
